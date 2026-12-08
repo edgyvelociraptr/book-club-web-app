@@ -17,8 +17,14 @@ class Proposal(models.model):
         WINNER = "winner", "Winner"
         ClOSED = "closed", "Closed"
 
+    book = models.ForeignKey(Book, on_delete=models.CASCADE)
+    proposed_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.OPEN)
+    created_at = models.DateTimeField(auto_now_add=True)
+    decided_at = models.DateTimeField(null=True, blank=False)
+    
     def __str__(self):
-        return
+        return f"{self.book.title} ({self.get_status_display()})"
 
 class Vote(models.Model):
 
