@@ -48,7 +48,7 @@ def proposal_list(request):
     )
     voted_ids = set(
         Vote.objects.filter(
-            user=request.user, proposal__statuc=Proposal.Status.OPEN
+            user=request.user, proposal__status=Proposal.Status.OPEN
         ).values_list("proposal_id", flat=True)
     )
     return render(
