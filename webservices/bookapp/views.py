@@ -64,3 +64,16 @@ def propose(request):
         messages.success(request, f"Proposed {book.title}.")
         return redirect("proposals")
     return render(request, "bookapp/propose.html", {"form": form})
+
+@login_required
+@require_POST
+def vote(request, proposal_id):
+    proposal = get_object_or_404(
+        Proposal, pk=proposal_id, status=Proposal.Status.OPEN
+    )
+    created = Vote.objects.get_or_create(user=request.user, proposal=proposal)
+    if created:
+        messages.success(request, f"Your vot for {proposal.book.title} was recorded")
+    else:
+        messages.info(request, "You have already submitted a vote for that book.")
+    return redirect("proposals")
