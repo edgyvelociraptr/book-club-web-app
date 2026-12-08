@@ -54,3 +54,13 @@ def proposal_list(request):
     return render(
         request, "bookapp/proposals.html", {"proposals": proposals, "voted_ids": voted_ids},
     )
+
+@login_required
+def propose(request):
+    form = BookForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        book = form.save
+        Proposal.objects.create(book=book, proposed_by=request.user)
+        messages.success(request, f"Proposed {book.title}.")
+        return redirect("proposals")
+    return render(request, "bookapp/propose.html", {"form": form})
