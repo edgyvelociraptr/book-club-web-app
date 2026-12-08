@@ -8,6 +8,12 @@ from django.contrib.auth.decorators import login_required
 from django.utils import timezone
 from .models import Meeting
 from .models import Proposal
+from .models import Vote
+from django.contrib import messages
+from django.db.models import Count
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
+from .forms import BookForm
 
 # Create your views here.
 @api_view(['GET'])
@@ -30,4 +36,21 @@ def home(request):
     next_meeting = Meeting.objects.filter(date__gte=timezone.now()).first()
     return render(
         request, "bookapp/home.html", {"current": current, "next_meeting": next_meeting},
+    )
+
+@login_required
+def proposal_list(request):
+    proposals = (
+        Proposal.objects.filter(status=Proposal.Status.OPEN)
+        .select_related("book", "proposed_by")
+        .annotate(vote_count=Count("votes"))
+        .order_by("-vote_count", "created_at")
+    )
+    voted_ids = set(
+        Vote.objects.filter(
+            user=request.user, proposal__statuc=Proposal.Status.OPEN
+        ).values_list("proposal_id", flat=True)
+    )
+    return render(
+        request, "bookapp/proposals.html", {"proposals": proposals, "voted_ids": voted_ids},
     )
