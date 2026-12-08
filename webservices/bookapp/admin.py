@@ -3,6 +3,7 @@ from .models import Book
 from .models import Proposal
 from .models import Vote
 
+
 # Register your models here.
 
 class BookAdmin(admin.ModelAdmin):
@@ -11,7 +12,13 @@ class BookAdmin(admin.ModelAdmin):
     list_filter = ('pageCount', 'author')
     fields = ('title', 'author', 'pageCount')
 
-class ProposalAdmin(admin.Proposal):
+class ProposalAdmin(admin.ModelAdmin):
     list_display = ("book", "proposed_by", "status", "created_at")
     list_filter = ("status",)
-    
+
+class VoteAdmin(admin.ModelAdmin):
+    list_display = ("user", "proposal", "created_at")
+
+admin.site.register(Book, BookAdmin)
+admin.site.register(Proposal)
+admin.site.register(Vote)
