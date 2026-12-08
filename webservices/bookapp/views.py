@@ -71,7 +71,7 @@ def vote(request, proposal_id):
     proposal = get_object_or_404(
         Proposal, pk=proposal_id, status=Proposal.Status.OPEN
     )
-    created = Vote.objects.get_or_create(user=request.user, proposal=proposal)
+    _, created = Vote.objects.get_or_create(user=request.user, proposal=proposal)
     if created:
         messages.success(request, f"Your vot for {proposal.book.title} was recorded")
     else:
