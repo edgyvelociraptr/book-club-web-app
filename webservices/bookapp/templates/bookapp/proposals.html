@@ -5,7 +5,7 @@
         <div>
             <h2>{{ proposal.book.title }}</h2>
             <p>by {{ proposal.book.author }} ({{ proposal.book.pageCount }} pages)</p>
-            <p>Proposed by: {{ proposal.proposed_by.username }} $middot; {{ proposal.vote_count }} vote{{ proposal.vote_count|pluralize }}</p>
+            <p>Proposed by: {{ proposal.proposed_by.username }} &middot; {{ proposal.vote_count }} vote{{ proposal.vote_count|pluralize }}</p>
             {% if proposal.id in voted_ids %}
                 <p>You voted for this book.</p>
             {% else %}

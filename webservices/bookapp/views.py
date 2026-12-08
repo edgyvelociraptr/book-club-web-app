@@ -59,7 +59,7 @@ def proposal_list(request):
 def propose(request):
     form = BookForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
-        book = form.save
+        book = form.save()
         Proposal.objects.create(book=book, proposed_by=request.user)
         messages.success(request, f"Proposed {book.title}.")
         return redirect("proposals")
