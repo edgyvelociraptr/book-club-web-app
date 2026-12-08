@@ -24,5 +24,8 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('rest/book/<int:book_id>/', rest_get_book, name='rest_get_book'),
     path("", views.home, name="home"),
+    path("proposals/", views.proposal_list, name="proposals"),
+    path("proposals/new/", views.propose, name="propose"),
+    path("proposals/<int:proposal_id>/vote/", views.vote, name="vote"),
     path('accounts/', include('django.contrib.auth.urls')),
 ]

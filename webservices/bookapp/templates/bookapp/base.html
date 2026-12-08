@@ -18,6 +18,13 @@
     {% endif %}
   </nav>
   <hr>
+  <a href="{% url 'proposals' %}">Proposals</a>
+  <a href="{% url 'propose' %}">Propose a book</a>
+  {% if messages %}
+    <ul>
+      {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+    </ul>
+  {% endif %}
   {% block content %}{% endblock %}
 </body>
 </html>
