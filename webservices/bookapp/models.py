@@ -30,6 +30,11 @@ class Vote(models.Model):
     proposal = models.ForeignKey(Proposal, on_delete=models.CASCADE, related_name="votes")
     created_at = models.DateTimeField(auto_now_add=True)
 
+    class Single:
+        constraints = [
+            models.UniqueConstraint(fields=["user", "proposal"], name="one_vote_per_user")
+        ]
+
     def __str__(self):
         return f"{self.user} -> {self.proposal}"
 
