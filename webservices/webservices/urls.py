@@ -25,5 +25,4 @@ urlpatterns = [
     path('rest/book/<int:book_id>/', rest_get_book, name='rest_get_book'),
     path("", views.home, name="home"),
     path('accounts/', include('django.contrib.auth.urls')),
-    path('', include('bookapp.urls')),
 ]

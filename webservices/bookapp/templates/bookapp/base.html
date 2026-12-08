@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Little Bookclub App</title>
+</head>
+
+<body>
+    <nav>
+        <strong>Little Bookclub App</strong>
+        {% if user.is_athenticated %}
+            <a href="{% url 'home' %}">Home</a>
+            <form method="post" action="{% url 'logout' %}" style="display:inline">
+        {% csrf_token %}
+        <button type="submit">Log out</button>
+      </form>
+    {% endif %}
+  </nav>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>

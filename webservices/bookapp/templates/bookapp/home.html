@@ -1,0 +1,20 @@
+{% extends "bookapp/base.html" %}
+{% block content %}
+  <h1>Welcome, {{ user.username }}</h1>
+
+  <h2>Current book</h2>
+  {% if current %}
+    <p>{{ current.book.title }} by {{ current.book.author }} ({{ current.book.pageCount }} pages)</p>
+  {% else %}
+    <p>No book has been chosen yet.</p>
+  {% endif %}
+
+  <h2>Next meeting</h2>
+  {% if next_meeting %}
+    <p>{{ next_meeting.date|date:"l, F j, Y" }} at {{ next_meeting.date|time:"g:i A" }}</p>
+    <p>Location: {{ next_meeting.location }}</p>
+    <p>Host: {{ next_meeting.host.username|default:"not set" }}</p>
+  {% else %}
+    <p>No meeting scheduled.</p>
+  {% endif %}
+{% endblock %}

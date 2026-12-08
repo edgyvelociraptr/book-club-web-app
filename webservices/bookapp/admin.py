@@ -2,6 +2,7 @@ from django.contrib import admin
 from .models import Book
 from .models import Proposal
 from .models import Vote
+from .models import Meeting
 
 
 # Register your models here.
@@ -22,3 +23,4 @@ class VoteAdmin(admin.ModelAdmin):
 admin.site.register(Book, BookAdmin)
 admin.site.register(Proposal)
 admin.site.register(Vote)
+admin.site.register(Meeting)
