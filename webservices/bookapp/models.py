@@ -11,12 +11,16 @@ class Book(models.Model):
     def __str__(self):
         return f"{self.title} by {self.author}"
 
-class Proposal (models.model):
+class Proposal(models.model):
+    class Status(models.TextChoices):
+        OPEN = "open", "Open"
+        WINNER = "winner", "Winner"
+        ClOSED = "closed", "Closed"
 
     def __str__(self):
         return
 
-class Vote (models.Model):
+class Vote(models.Model):
 
     def __str__(self):
         return
