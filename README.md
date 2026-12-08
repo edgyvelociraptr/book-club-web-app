@@ -8,22 +8,68 @@ My goals with this application are to help my little bookclub (and maybe others)
 
 With our group it seems that a lot of the planning tends to utilize groups texts and just remembering. This can easily lead to issues as planning texts can easily get buried and people can easily forget what was said or set-up. Book suggestions can get buried, the voting process can be a bit scattered, the location or who is hosting can be forgotten, and members tend to read at different speeds and start at different times. The goal of this application is to give members a structured space for all of that information to live. 
 
-
+## What features are currently avaliable
+ 
+- **Log in and out.** Every page requires an active account to access. New accounts can be created by a club admin.
+- **Propose a book.** Book club members are able to enter a book title, author, and total page count. Invalid inputs, such as having a page count of 0, is denied and will prompt for a real value.
+- **Vote.** Each book club member can now vote once for each open book proposal. Proposals are listed with their total vote counts with the most votes showing first in the list
+- **Home page.** Shows the current selected book and the next scheduled meeting (date, time, location, and host).
+- **Club admin tools.** Admins can use the Django admin site to add members, close voting by setting the status to **Winner**, and schedule upcoming meetings.
 
 ## Installation
+
+You only need [Docker](https://www.docker.com/) installed.
+ 
 ```bash
-docker-compose build
-docker-compose run django bash
-python manage.py migrate
-python manage.py createsuperuser
+git clone https://github.com/edgyvelociraptr/book-club-web-app.git
+cd book-club-web-app/webservices
+docker compose build
+docker compose run --rm app python manage.py migrate
+docker compose run --rm app python manage.py createsuperuser
 ```
 
 ## Getting Started
-To run the app:
+
+To run the app, from the `webservices` folder:
+ 
 ```bash
-docker-compose up
+docker compose up
 ```
-Then proceed to access http://localhost:8000/ via your local browser and login with the account information you created. An admin should be able to add/remove members, create meetings, and control voting from the admin site: http://localhost:8000/admin.
+
+Then proceed to access http://localhost:8000/ via your local browser and login with the account information you created. 
+
+An admin should be able to access the site: http://localhost:8000/admin.
+
+### Setting up a new book club (admin)
+ 
+Go to http://localhost:8000/admin/ and log in with the superuser account you created.
+ 
+1. **Add members:** Go to **Users** and add a new user for each book club member. "Staff status" should remain unchecked for regular members.
+2. **Close voting:** Open a new proposal and update its **Status** to **Winner**. This will allow the book to become the current read on the home page. That book will then disappear from the list of open proposals.
+3. **Schedule a meeting:** Go to **Meetings** and add a new entry containing: a date in the future, a location, and (optionally) a host. The home page will then show the upcoming meeting once scheduled. The times diplayed are entered and displayed in UTC.
+
+### Using the app (members)
+ 
+1. Log in at http://localhost:8000/.
+2. Use **Propose a book** to suggest a title, then **Proposals** to see the current list of suggestions and to cast your vote.
+3. Use **Home** to see the current book and details for the next meeting.
+
+## Testing
+ 
+Run the automated tests (from the `webservices` folder):
+ 
+```bash
+docker compose run --rm app python manage.py test
+```
+
+There are 11 tests that covers the following:
+ 
+- **Normal use:** such as logging in, voting, proposing a book, and the home page showing the current book and the next meeting.
+- **Misuse:** succh as wrong passwords, anonymous access to protected pages, voting twice, voting on a proposal that is already decided, a page count of 0, and attempting to inject a  script into a book title.
+
+The same tests run automatically on every push through GitHub Actions (`.github/workflows/ci.yml`). See the latest runs on the [Actions page](https://github.com/edgyvelociraptr/book-club-web-app/actions). The full list of tests with expected and actual results is in [docs/TESTING.md](docs/TESTING.md).
+
+The user stories and mis-user stories behind these decisions are in [docs/README.md](docs/README.md).
 
 # License
 
