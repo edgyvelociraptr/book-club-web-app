@@ -1,10 +1,23 @@
 from django.db import models
+from django.core.validators import MinValueValidator
+from django.conf import settings
 
 # Create your models here.
 class Book(models.Model):
     title = models.CharField(max_length=100)
     author = models.CharField(max_length=100)
-    pageCount = models.IntegerField()
+    pageCount = models.PositiveIntegerField(validators=[MinValueValidator(1)])
 
     def __str__(self):
-        return self.title
+        return f"{self.title} by {self.author}"
+
+class Proposal (models.model):
+
+    def __str__(self):
+        return
+
+class Vote (models.Model):
+
+    def __str__(self):
+        return
+
