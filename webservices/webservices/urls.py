@@ -16,7 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from dogapp.views import rest_get_book
+from bookapp.views import rest_get_book
 
 urlpatterns = [
     path('admin/', admin.site.urls),
