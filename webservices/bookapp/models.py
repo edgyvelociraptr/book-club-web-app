@@ -30,11 +30,22 @@ class Vote(models.Model):
     proposal = models.ForeignKey(Proposal, on_delete=models.CASCADE, related_name="votes")
     created_at = models.DateTimeField(auto_now_add=True)
 
-    class Single:
+    class Meta:
         constraints = [
             models.UniqueConstraint(fields=["user", "proposal"], name="one_vote_per_user")
         ]
 
     def __str__(self):
         return f"{self.user} -> {self.proposal}"
+
+class Meeting(models.Model):
+    date = models.DateTimeField()
+    location = models.CharField(max_length=100)
+    host = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True)
+
+    class Meta:
+        ordering = ["date"]
+
+    def __str__(self):
+        return f"{self.date:%Y-%m-%d} at {self.location}"
 
