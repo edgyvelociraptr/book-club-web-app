@@ -36,7 +36,20 @@ header, nav {
 header a, nav a { color: #fff; text-decoration: none; font-weight: bold; }
 header a:hover, nav a:hover { text-decoration: underline; }
 header form, nav form { margin: 0; }
-.nav-user { margin-left: auto; opacity: 0.9; }
+.nav-user {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  opacity: 0.95;
+}
+.brand {
+  font-size: 1.3rem;
+  font-weight: bold;
+  padding-right: 1.25rem;
+  margin-right: 0.5rem;
+  border-right: 2px solid var(--peach);
+}
 
 main, .content {
   max-width: 760px;
