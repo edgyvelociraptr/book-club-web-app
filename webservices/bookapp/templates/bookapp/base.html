@@ -15,8 +15,17 @@
         {% csrf_token %}
         <button type="submit">Log out</button>
       </form>
-    {% endif %}
-  </nav>
+      {% endif %}
+      {% if user.is_authenticated %}
+        <span>Signed in as {{ user.username }}</span>
+        <form method="post" action="{% url 'logout' %}" style="display:inline">
+            {% csrf_token %}
+            <button type="submit">Log out</button>
+          </form>
+      {% else %}
+        <a href="{% url 'login' %}">Log in</a>
+      {% endif %}
+    </nav>
   <hr>
   <a href="{% url 'proposals' %}">Proposals</a>
   <a href="{% url 'propose' %}">Propose a book</a>
