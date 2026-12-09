@@ -1,6 +1,6 @@
 from datetime import timedelta
 from django.utils import timezone
-from djano.contrib.auth import get_user_model
+from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand
 from bookapp.models import Book
 from bookapp.models import Meeting
@@ -59,3 +59,7 @@ class Command(BaseCommand):
                 location="Omaha Central Lbrary",
                 host=members[1],
             )
+
+        self.stdout.write(self.style.SUCCESS(
+            f"Demo is ready. Accounts: demoAdmin, Mikayla, Cayley, Kate. Password: {DEMO_PASSWORD}"
+        ))
