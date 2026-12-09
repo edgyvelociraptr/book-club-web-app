@@ -1,6 +1,6 @@
 # Test Cases
  
-This document will cover the automated tests that are in `webservices/bookapp/tests.py`. These all use Django's test framework, which builds a temporary database for each run. This will keep any of your real data from being modified or deleted.
+This document will cover the automated tests that are currently built within `webservices/bookapp/tests.py`. These all use Django's test framework, which will keep any of your real data from being modified or deleted.
  
 **Run them locally** (from within the `webservices` folder):
  
@@ -8,9 +8,7 @@ This document will cover the automated tests that are in `webservices/bookapp/te
 docker compose run --rm app python manage.py test
 ```
  
-**Run them in CI:** the same tests run on every push that is made through GitHub. You can find them on the [Actions page](https://github.com/edgyvelociraptr/book-club-web-app/actions).
- 
-**Unresolved failures:** none. All 11 tests pass.
+**Run them in GitHub:** The same tests are run on every push that is made. You can find them on the [Actions page](https://github.com/edgyvelociraptr/book-club-web-app/actions).
  
 ## Normal use (positive tests)
  

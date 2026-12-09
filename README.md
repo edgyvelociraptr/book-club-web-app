@@ -71,7 +71,11 @@ The same tests run automatically on every push through GitHub Actions (`.github/
 
 The user stories and mis-user stories behind these decisions are in [docs/README.md](docs/README.md).
 
-# License
+## Reflection
+
+The reflection for Milestone 2 can be found in [docs/Reflection.md](docs/Reflection.md).
+
+## License
 
 The MIT License (MIT)
 
