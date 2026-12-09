@@ -4,6 +4,22 @@
 - **Member:** a regular book club participant with an associated acount. 
 - **Club Admin:** a member who manges the book club application for the group. 
 
+## Status summary
+ 
+| Story | Status |
+|---|---|
+| Log in | Done |
+| Propose the next book | Done (book details are typed in; there is no search) |
+| Vote on the proposed books | Done |
+| See the current book and next meeting | Done |
+| RSVP for upcoming meetings | **Not built** |
+| Spoiler-safe comments | **Not built** |
+| Close voting | Partly done (admin picks the winner by hand) |
+| Schedule meeting | Partly done (no book field, no past-date check) |
+| Invite and remove members | Done (through the Django admin site) |
+ 
+Tests for the built stories are listed in [TESTING.md](TESTING.md).
+
 ## User Stories
 
 ### Log in

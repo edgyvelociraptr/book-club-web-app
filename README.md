@@ -40,6 +40,24 @@ Then proceed to access http://localhost:8000/ via your local browser and login w
 
 An admin should be able to access the site: http://localhost:8000/admin.
 
+### Demo Accounts & Data
+There is an included file that contains some basic data that can be utilized to test out the features of the application. In order to use this data, load the demo data while the app is running. In a second terminal (within the `webservices` folder) run the following command:
+
+```bash
+docker compose run --rm app python manage.py seed_demo
+```
+
+This data will create four accounts, three unique book sugestions, a couple existing votes, and an upcoming meeting. 
+
+| Username | Role | Password |
+|---|---|---|
+| `demo_admin` | Admin (can open `/admin/`) | `BookClubDemo-2026` |
+| `Mikayla` | Member | `BookClubDemo-2026` |
+| `Cayley` | Member | `BookClubDemo-2026` |
+| `Kate` | Member | `BookClubDemo-2026` |
+
+These accounts and their shared passsword is intended for local demons only. This demo is not to be ran on a public server. 
+
 ### Setting up a new book club (admin)
  
 Go to http://localhost:8000/admin/ and log in with the superuser account you created.
@@ -70,6 +88,28 @@ There are 11 tests that covers the following:
 The same tests run automatically on every push through GitHub Actions (`.github/workflows/ci.yml`). See the latest runs on the [Actions page](https://github.com/edgyvelociraptr/book-club-web-app/actions). The full list of tests with expected and actual results is in [docs/TESTING.md](docs/TESTING.md).
 
 The user stories and mis-user stories behind these decisions are in [docs/README.md](docs/README.md).
+
+## Security
+ 
+- **Authentication.** Each page with the app requires the user to be logged in. Anonymous visitors will be redirected to the login page.
+- **Authorization.** Only the admin have the abilities to create accounts, open the Django admin site, close voting, and schedule upcoming meetings.
+- **One vote per member.** The application enforces that a member may only vote once per proposal.
+- **Input validation.** The submission form will validate entries that do not meet the requirements. For example it will reject submissions with empty titles and page counts below 1.
+- **Cross-site scripting.** A title like `<script>` shows up as text and is never run. This will prevent cross-site scripting attempts
+- **Forged requests.** Each form includes a CSRF token and voting will only accept POST requests only. These two protections come from the Django framework. 
+- **Secrets.** The secret key and database settings come from environment variables instead of being hard-coded into the application.
+ 
+The user stories and mis-user stories behind these decisions are in [docs/README.md](docs/README.md).
+ 
+## Known limitations
+ 
+- **No spoiler-safe discussion yet.** There is currently no functionality for denoting current reading position or have discussions. 
+- **No RSVPs.** Members can't currently confirm that they will be able to attend the future meeting.
+- **No login rate limiting.** Repeated failed logins are not stopped so someone could attempt to brute force accounts.
+- **Admin tasks use the Django admin site.** Closing voting and scheduling meetings don't have their own pages in the app and require using the Django Admin site. 
+- **Times are in UTC.** Meeting times are entered and shown in UTC rather than the local time.
+- **Book details are typed in by hand.** Book details currently require manual input.
+- **Demo accounts share one password.** `seed_demo` is meant for local demos only.
 
 ## Reflection
 
