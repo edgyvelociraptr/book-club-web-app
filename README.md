@@ -51,10 +51,10 @@ This data will create four accounts, three unique book sugestions, a couple exis
 
 | Username | Role | Password |
 |---|---|---|
-| `demo_admin` | Admin (can open `/admin/`) | `BookClubDemo-2026` |
-| `Mikayla` | Member | `BookClubDemo-2026` |
-| `Cayley` | Member | `BookClubDemo-2026` |
-| `Kate` | Member | `BookClubDemo-2026` |
+| `demo_admin` | Admin (can open `/admin/`) | `BookAppDemo123` |
+| `Mikayla` | Member | `BookAppDemo123` |
+| `Cayley` | Member | `BookAppDemo123` |
+| `Kate` | Member | `BookAppDemo123` |
 
 These accounts and their shared passsword is intended for local demons only. This demo is not to be ran on a public server. 
 
