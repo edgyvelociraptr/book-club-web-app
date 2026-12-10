@@ -51,7 +51,7 @@ This data will create four accounts, three unique book sugestions, a couple exis
 
 | Username | Role | Password |
 |---|---|---|
-| `demo_admin` | Admin (can open `/admin/`) | `BookAppDemo123` |
+| `demoAdmin` | Admin (can open `/admin/`) | `BookAppDemo123` |
 | `Mikayla` | Member | `BookAppDemo123` |
 | `Cayley` | Member | `BookAppDemo123` |
 | `Kate` | Member | `BookAppDemo123` |
